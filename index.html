@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CF Quality Standards Checklist | ON, HY, PIC</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-subtle: #eff4f8;
+      --border: #d2dde8;
+      --border-strong: #94abc0;
+      --text: #102a43;
+      --text-muted: #486581;
+      --primary: #145369;
+      --primary-hover: #0d3d4e;
+      --primary-soft: #e6f2f5;
+      --success-bg: #e6f6ec;
+      --success-text: #145a32;
+      --success-border: #7bc496;
+      --warn-bg: #fef5e7;
+      --warn-text: #7d4e00;
+      --warn-border: #e9b963;
+      --req-bg: #edf2ff;
+      --req-text: #1e3a8a;
+      --req-border: #bfdbfe;
+      --opt-bg: #f1f5f9;
+      --opt-text: #334155;
+      --opt-border: #cbd5e1;
+      --danger: #9b1c1c;
+      --focus: #005fcc;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(16, 42, 67, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      z-index: 1000;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+      border-radius: 6px;
+      outline: 3px solid var(--focus);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    header.site-header {
+      background: linear-gradient(135deg, #0f3b4c 0%, #145369 100%);
+      color: #ffffff;
+      padding: 1.75rem 1.25rem 1.5rem;
+      border-bottom: 4px solid #7ab8c9;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: -0.01em;
+    }
+
+    .site-header p {
+      margin: 0.35rem 0 0;
+      color: #dceef3;
+      max-width: 72ch;
+      font-size: 0.96rem;
+    }
+
+    main {
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 0.7rem;
+    }
+
+    /* Modality Tabs */
+    .tablist {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: var(--surface-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      min-height: 44px;
+    }
+
+    .tab-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .tab-code {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .tab-sub {
+      display: block;
+      font-size: 0.84rem;
+      opacity: 0.92;
+      margin-top: 0.2rem;
+    }
+
+    /* Course Metadata Form */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #ffffff;
+      min-height: 44px;
+    }
+
+    /* Disposition Banner & Metrics */
+    .disposition-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .disposition-banner.achieved {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .disposition-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .disposition-rule {
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.15rem;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #dfe7ef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-group, .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .search-input {
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.92rem;
+      min-width: 205px;
+      min-height: 42px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 42px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-filter[aria-pressed="true"] {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #e3b2b2;
+    }
+
+    .btn-danger:hover {
+      background: #fdf2f2;
+      border-color: var(--danger);
+    }
+
+    /* General Standard Accordion */
+    details.gs-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    details.gs-group > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.03rem;
+    }
+
+    details.gs-group > summary::-webkit-details-marker { display: none; }
+
+    .gs-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+
+    details.gs-group[open] .chevron { transform: rotate(90deg); }
+
+    .gs-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .gs-progress-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .gs-items {
+      padding: 0.4rem 1.25rem 1rem;
+    }
+
+    /* Standard Row */
+    .std-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+
+    .std-item:last-child { border-bottom: none; }
+
+    .std-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .std-main { flex: 1 1 430px; }
+
+    .std-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .badge-id {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-points {
+      background: #eef2f6;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .badge-req {
+      background: var(--req-bg);
+      color: var(--req-text);
+      border: 1px solid var(--req-border);
+    }
+
+    .badge-opt {
+      background: var(--opt-bg);
+      color: var(--opt-text);
+      border: 1px solid var(--opt-border);
+    }
+
+    .std-text {
+      margin: 0;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .std-hint {
+      margin: 0.4rem 0 0;
+      font-size: 0.86rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-left: 3px solid var(--primary);
+      padding: 0.32rem 0.65rem;
+      border-radius: 0 6px 6px 0;
+      display: inline-block;
+    }
+
+    /* Status Selector */
+    .status-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .status-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      padding: 0.45rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .status-btn[data-status="met"][aria-pressed="true"] {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .status-btn[data-status="progress"][aria-pressed="true"] {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .status-btn[data-status="unmet"][aria-pressed="true"] {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #94a3b8;
+    }
+
+    .note-box { margin-top: 0.65rem; }
+
+    .note-box label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .note-box textarea {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      resize: vertical;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 1rem 1.25rem 2.5rem;
+    }
+
+    @media (max-width: 760px) {
+      .tablist { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 10.5pt; }
+      header.site-header {
+        background: #ffffff;
+        color: #102a43;
+        border-bottom: 2px solid #102a43;
+        padding: 0 0 0.75rem;
+      }
+      .site-header p { color: #334155; }
+      .no-print, .toolbar, .tablist-card { display: none !important; }
+      .card, details.gs-group { box-shadow: none; break-inside: avoid; }
+      .std-item { break-inside: avoid; }
+      .note-box textarea { border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to checklist</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>CF Quality Standards Faculty Checklist</h1>
+      <p>Interactive course self-review and instructional design checklist based on Quality Matters (7th Edition), separated by instructional method (ON, HY, and PIC).</p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Instructional Method Tabs -->
+    <section class="card tablist-card" aria-labelledby="modality-heading">
+      <h2 id="modality-heading" class="section-kicker">Select Instructional Method</h2>
+      <div class="tablist" role="tablist" aria-label="Instructional Methods">
+        <button class="tab-btn" role="tab" id="tab-ON" aria-selected="true" aria-controls="checklist-panel" data-modality="ON">
+          <span class="tab-code">ON — Online</span>
+          <span class="tab-sub">9 General Standards • 48 Specific Review Standards</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-HY" aria-selected="false" aria-controls="checklist-panel" data-modality="HY" tabindex="-1">
+          <span class="tab-code">HY — Hybrid</span>
+          <span class="tab-sub">9 General Standards • 46 Specific Review Standards</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-PIC" aria-selected="false" aria-controls="checklist-panel" data-modality="PIC" tabindex="-1">
+          <span class="tab-code">PIC — Practicum / Internship / Clinical</span>
+          <span class="tab-sub">3 General Standards • 17 Specific Review Standards</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Course Review Metadata -->
+    <section class="card" aria-labelledby="course-info-heading">
+      <h2 id="course-info-heading" class="section-kicker">Course Review Details — <span id="active-modality-label">Online (ON)</span></h2>
+      <div class="meta-grid">
+        <div class="field">
+          <label for="meta-faculty">Faculty Observed</label>
+          <input type="text" id="meta-faculty" placeholder="e.g., Lastname, First Initial" />
+        </div>
+        <div class="field">
+          <label for="meta-course">Course Observed</label>
+          <input type="text" id="meta-course" placeholder="e.g., ENC1101" />
+        </div>
+        <div class="field">
+          <label for="meta-reviewer">Reviewed By (ID Initials / Name)</label>
+          <input type="text" id="meta-reviewer" placeholder="e.g., NK" />
+        </div>
+        <div class="field">
+          <label for="meta-date">Date of Review</label>
+          <input type="date" id="meta-date" />
+        </div>
+        <div class="field">
+          <label for="meta-term">Term</label>
+          <select id="meta-term">
+            <option value="">Select term...</option>
+            <option value="Spring">Spring</option>
+            <option value="Summer">Summer</option>
+            <option value="Fall">Fall</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="meta-year">Year</label>
+          <input type="text" id="meta-year" placeholder="e.g., 2027" inputmode="numeric" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Disposition, Metrics & Controls -->
+    <section class="card" aria-labelledby="progress-heading">
+      <h2 id="progress-heading" class="sr-only">Checklist Progress, QM Disposition, and Controls</h2>
+
+      <div id="disposition-banner" class="disposition-banner" role="status">
+        <div>
+          <div class="disposition-title">QM Disposition: <span id="disposition-text">Needs some improvement; see related General Standard notes.</span></div>
+          <div class="disposition-rule">CF Threshold: 100% of Required (R) SRS points earned AND at least 85% of Remaining Optional (O) SRS points earned.</div>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label">Required (R) SRS Earned</div>
+          <div class="stat-value" id="stat-req-pct">0%</div>
+          <div class="stat-sub" id="stat-req-pts">0 / 0 pts (0 / 0 items)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Optional (O) SRS Earned</div>
+          <div class="stat-value" id="stat-opt-pct">0%</div>
+          <div class="stat-sub" id="stat-opt-pts">0 / 0 pts (0 / 0 items)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Points Earned</div>
+          <div class="stat-value" id="stat-total-pts">0 / 0</div>
+          <div class="stat-sub" id="stat-total-items">0 / 0 standards met</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Overall Completion</div>
+          <div class="stat-value" id="stat-overall-pct">0%</div>
+          <div class="stat-sub" id="stat-in-progress">0 in progress</div>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-label="Overall standards met percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="toolbar no-print">
+        <div class="filter-group" role="group" aria-label="Filter standards">
+          <input type="search" id="search-input" class="search-input" placeholder="Search standards or notes..." aria-label="Search standards or notes" />
+          <button type="button" class="btn btn-filter" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="btn btn-filter" data-filter="required" aria-pressed="false">Required (R)</button>
+          <button type="button" class="btn btn-filter" data-filter="optional" aria-pressed="false">Optional (O)</button>
+          <button type="button" class="btn btn-filter" data-filter="remaining" aria-pressed="false">Remaining</button>
+          <button type="button" class="btn btn-filter" data-filter="progress" aria-pressed="false">In Progress</button>
+          <button type="button" class="btn btn-filter" data-filter="met" aria-pressed="false">Met</button>
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn" id="btn-expand-all">Expand All</button>
+          <button type="button" class="btn" id="btn-collapse-all">Collapse All</button>
+          <button type="button" class="btn btn-primary" id="btn-export-csv">Export CSV</button>
+          <button type="button" class="btn" id="btn-save-json">Save Backup</button>
+          <button type="button" class="btn" id="btn-load-json">Load Backup</button>
+          <input type="file" id="json-file-input" accept="application/json" class="sr-only" aria-label="Load saved JSON backup" />
+          <button type="button" class="btn" id="btn-print">Print / PDF</button>
+          <button type="button" class="btn btn-danger" id="btn-reset">Reset Tab</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checklist Panel -->
+    <section id="checklist-panel" role="tabpanel" aria-labelledby="tab-ON">
+      <div id="checklist-container"></div>
+    </section>
+
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <footer>
+    Progress is automatically saved locally in your browser per instructional method (ON, HY, PIC). Use <strong>Save Backup</strong> or <strong>Export CSV</strong> to share or archive a completed review.
+  </footer>
+
+  <script>
+    const RUBRIC_DATA = {
+      "ON": {
+        "code": "ON",
+        "label": "Online (ON)",
+        "subtitle": "Fully online course rubric — 9 General Standards",
+        "standards": [
+          {
+            "id": "GS1", "number": 1, "title": "Course Overview and Introduction",
+            "items": [
+              { "id": "1.1", "required": true, "points": 3, "text": "Instructions make clear how to get started and where to find various course components.", "hint": "" },
+              { "id": "1.2", "required": true, "points": 3, "text": "Students are introduced to the purpose and structure of the course.", "hint": "" },
+              { "id": "1.3", "required": false, "points": 2, "text": "Communication guidelines for the course are clearly stated.", "hint": "" },
+              { "id": "1.4", "required": false, "points": 2, "text": "Course and institutional policies with which the learner is expected to comply are clearly stated within the course, or a link to current policies is provided.", "hint": "Left-side Navigation link" },
+              { "id": "1.5", "required": false, "points": 2, "text": "Minimum technology equipment requirements for the course are clearly stated.", "hint": "" },
+              { "id": "1.6", "required": false, "points": 1, "text": "Technical skills and digital information literacy skills expected of the learner are clearly stated.", "hint": "" },
+              { "id": "1.7", "required": false, "points": 1, "text": "Required prior knowledge in the discipline and/or any specific competencies are clearly stated in the course site.", "hint": "" },
+              { "id": "1.8", "required": false, "points": 1, "text": "Online courses include an introduction of the faculty member to the students.", "hint": "" },
+              { "id": "1.9", "required": false, "points": 1, "text": "Learners have the opportunity to introduce themselves.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS2", "number": 2, "title": "Learning Objectives",
+            "items": [
+              { "id": "2.1", "required": true, "points": 3, "text": "The course-level learning objectives describe outcomes that are measurable.", "hint": "" },
+              { "id": "2.2", "required": true, "points": 3, "text": "The module/unit-level learning objectives describe outcomes that are measurable and consistent with the course-level objectives.", "hint": "" },
+              { "id": "2.3", "required": true, "points": 3, "text": "Learning objectives are clearly stated, are learner-centered, and are prominently located in the course.", "hint": "" },
+              { "id": "2.4", "required": true, "points": 3, "text": "The relationship between learning objectives, learning activities, and assessments is made clear.", "hint": "" },
+              { "id": "2.5", "required": true, "points": 3, "text": "The learning objectives are suited to and reflect the level of the course.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS3", "number": 3, "title": "Assessment and Measurement",
+            "items": [
+              { "id": "3.1", "required": true, "points": 3, "text": "The assessments measure the achievement of the stated learning objectives.", "hint": "" },
+              { "id": "3.2", "required": true, "points": 3, "text": "The course grading policy is stated clearly, available at the beginning of the course, and consistent throughout the course site.", "hint": "" },
+              { "id": "3.3", "required": true, "points": 3, "text": "Specific and descriptive criteria are provided for the evaluation of learners' work, and their connection to the course grading policy is clearly explained.", "hint": "" },
+              { "id": "3.4", "required": false, "points": 2, "text": "The course includes multiple types of assessments that are sequenced and suited to the level of the course.", "hint": "" },
+              { "id": "3.5", "required": false, "points": 2, "text": "The types and timing of assessments provide learners with multiple opportunities to track their learning progress with timely feedback.", "hint": "" },
+              { "id": "3.6", "required": false, "points": 1, "text": "The assessments provide guidance to the learner about how to uphold academic integrity.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS4", "number": 4, "title": "Instructional Materials",
+            "items": [
+              { "id": "4.1", "required": true, "points": 3, "text": "The instructional materials contribute to the achievement of the stated learning objectives.", "hint": "" },
+              { "id": "4.2", "required": true, "points": 3, "text": "The relationship between the use of instructional materials in the course and completion of learning activities and assessments is clearly explained.", "hint": "" },
+              { "id": "4.3", "required": false, "points": 2, "text": "The course models the academic integrity expected of learners by providing both source references and permissions for use of instructional materials.", "hint": "" },
+              { "id": "4.4", "required": false, "points": 2, "text": "The instructional materials represent up-to-date theory and practice in the discipline.", "hint": "" },
+              { "id": "4.5", "required": false, "points": 2, "text": "A variety of instructional materials is used in the course.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS5", "number": 5, "title": "Learner Activities and Learner Interaction",
+            "items": [
+              { "id": "5.1", "required": true, "points": 3, "text": "The learning activities help learners achieve the stated objectives.", "hint": "" },
+              { "id": "5.2", "required": true, "points": 3, "text": "Learning activities provide opportunities for interactions that support active learning.", "hint": "" },
+              { "id": "5.3", "required": true, "points": 3, "text": "The instructor's plan for regular interaction with learners in substantive ways during the course is clearly stated.", "hint": "" },
+              { "id": "5.4", "required": false, "points": 2, "text": "The requirements for learner interaction are clearly stated.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS6", "number": 6, "title": "Course Technology",
+            "items": [
+              { "id": "6.1", "required": true, "points": 3, "text": "The tools used in the course support the learning objectives.", "hint": "" },
+              { "id": "6.2", "required": true, "points": 2, "text": "Course tools promote learner engagement and active learning.", "hint": "" },
+              { "id": "6.3", "required": false, "points": 1, "text": "A variety of technology is used in the course.", "hint": "" },
+              { "id": "6.4", "required": false, "points": 1, "text": "The course provides learners with information on protecting their data and privacy.", "hint": "Left-hand Navigation link" }
+            ]
+          },
+          {
+            "id": "GS7", "number": 7, "title": "Learner Support",
+            "items": [
+              { "id": "7.1", "required": true, "points": 3, "text": "The course instructions articulate or link to a clear description of the technical support offered and how to obtain it.", "hint": "" },
+              { "id": "7.2", "required": true, "points": 3, "text": "Course instructions articulate or link to the institution's accessibility policies and accommodation services.", "hint": "Left-hand Navigation link" },
+              { "id": "7.3", "required": true, "points": 3, "text": "Course instructions articulate or link to the institution’s academic support services and resources that can help learners succeed in the course.", "hint": "" },
+              { "id": "7.4", "required": false, "points": 1, "text": "Course instructions articulate or link to the institution’s student services and resources that can help learners succeed.", "hint": "Left-hand Navigation link" }
+            ]
+          },
+          {
+            "id": "GS8", "number": 8, "title": "Accessibility and Compliance",
+            "items": [
+              { "id": "8.1", "required": true, "points": 3, "text": "Course navigation facilitates ease of use.", "hint": "" },
+              { "id": "8.2", "required": true, "points": 3, "text": "The course design facilitates readability.", "hint": "" },
+              { "id": "8.3", "required": true, "points": 3, "text": "Text in the course is accessible.", "hint": "" },
+              { "id": "8.4", "required": false, "points": 2, "text": "Images in the course are accessible.", "hint": "" },
+              { "id": "8.5", "required": false, "points": 2, "text": "Video and audio content in the course is accessible.", "hint": "" },
+              { "id": "8.7", "required": false, "points": 1, "text": "Vendor accessibility statements are provided for the technologies used in the course.", "hint": "Left-hand Navigation link" }
+            ]
+          },
+          {
+            "id": "GS9", "number": 9, "title": "Miscellaneous",
+            "items": [
+              { "id": "9.1", "required": true, "points": 3, "text": "The course syllabus is available per the date on the current Academic Calendar; items that should be edited by the faculty member, such as modification of the Institutional Learning Outcomes and Grading policy, have been addressed.", "hint": "" },
+              { "id": "9.2", "required": true, "points": 3, "text": "The course is open to students by 8 a.m. on the day that classes begin.", "hint": "" },
+              { "id": "9.3", "required": true, "points": 3, "text": "Course has been proofread for grammar and punctuation errors.", "hint": "" },
+              { "id": "9.4", "required": true, "points": 3, "text": "All internal and external links are up-to-date, and a clean Link Validator report is captured graphically.", "hint": "" },
+              { "id": "9.5", "required": false, "points": 2, "text": "Course is generally free from formatting errors, such as font changes mid-sentence or paragraph, spacing issues, etc. Minimal and isolated errors will not prevent this goal from being met.", "hint": "" }
+            ]
+          }
+        ]
+      },
+      "HY": {
+        "code": "HY",
+        "label": "Hybrid (HY)",
+        "subtitle": "Blended online & in-person rubric — 9 General Standards",
+        "standards": [
+          {
+            "id": "GS1", "number": 1, "title": "Course Overview and Introduction",
+            "items": [
+              { "id": "1.1", "required": true, "points": 3, "text": "Instructions make clear how to get started and where to find various course components.", "hint": "" },
+              { "id": "1.2", "required": true, "points": 3, "text": "Students are introduced to the purpose and structure of the course.", "hint": "" },
+              { "id": "1.3", "required": false, "points": 2, "text": "Communication guidelines for the course are clearly stated.", "hint": "" },
+              { "id": "1.4", "required": false, "points": 2, "text": "Course and institutional policies with which the learner is expected to comply are clearly stated within the course, or a link to current policies is provided.", "hint": "In Left-side Navigation link" },
+              { "id": "1.5", "required": false, "points": 2, "text": "Minimum technology equipment requirements for the course are clearly stated.", "hint": "" },
+              { "id": "1.6", "required": false, "points": 1, "text": "Technical skills and digital information literacy skills expected of the learner are clearly stated.", "hint": "" },
+              { "id": "1.7", "required": false, "points": 1, "text": "Required prior knowledge in the discipline and/or any specific competencies are clearly stated in the course site.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS2", "number": 2, "title": "Learning Objectives",
+            "items": [
+              { "id": "2.1", "required": true, "points": 3, "text": "The course-level learning objectives describe outcomes that are measurable.", "hint": "" },
+              { "id": "2.2", "required": true, "points": 3, "text": "The module/unit-level learning objectives describe outcomes that are measurable and consistent with the course-level objectives.", "hint": "" },
+              { "id": "2.3", "required": true, "points": 3, "text": "Learning objectives are clearly stated, are learner-centered, and are prominently located in the course.", "hint": "" },
+              { "id": "2.4", "required": true, "points": 3, "text": "The relationship between learning objectives, learning activities, and assessments is made clear.", "hint": "" },
+              { "id": "2.5", "required": true, "points": 3, "text": "The learning objectives are suited to and reflect the level of the course.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS3", "number": 3, "title": "Assessment and Measurement",
+            "items": [
+              { "id": "3.1", "required": true, "points": 3, "text": "The assessments measure the achievement of the stated learning objectives.", "hint": "" },
+              { "id": "3.2", "required": true, "points": 3, "text": "The course grading policy is stated clearly, available at the beginning of the course, and consistent throughout the course site.", "hint": "" },
+              { "id": "3.3", "required": true, "points": 3, "text": "Specific and descriptive criteria are provided for the evaluation of learners' work, and their connection to the course grading policy is clearly explained.", "hint": "" },
+              { "id": "3.4", "required": false, "points": 2, "text": "The course includes multiple types of assessments that are sequenced and suited to the level of the course.", "hint": "" },
+              { "id": "3.5", "required": false, "points": 2, "text": "The types and timing of assessments provide learners with multiple opportunities to track their learning progress with timely feedback.", "hint": "" },
+              { "id": "3.6", "required": false, "points": 1, "text": "The assessments provide guidance to the learner about how to uphold academic integrity.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS4", "number": 4, "title": "Instructional Materials",
+            "items": [
+              { "id": "4.1", "required": true, "points": 3, "text": "The instructional materials contribute to the achievement of the stated learning objectives.", "hint": "" },
+              { "id": "4.2", "required": true, "points": 3, "text": "The relationship between the use of instructional materials in the course and completion of learning activities and assessments is clearly explained.", "hint": "" },
+              { "id": "4.3", "required": false, "points": 2, "text": "The course models the academic integrity expected of learners by providing both source references and permissions for use of instructional materials.", "hint": "" },
+              { "id": "4.4", "required": false, "points": 2, "text": "The instructional materials represent up-to-date theory and practice in the discipline.", "hint": "" },
+              { "id": "4.5", "required": false, "points": 2, "text": "A variety of instructional materials is used in the course.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS5", "number": 5, "title": "Learner Activities and Learner Interaction",
+            "items": [
+              { "id": "5.1", "required": true, "points": 3, "text": "The learning activities help learners achieve the stated objectives.", "hint": "" },
+              { "id": "5.2", "required": true, "points": 3, "text": "Learning activities provide opportunities for interactions that support active learning.", "hint": "" },
+              { "id": "5.3", "required": true, "points": 3, "text": "The instructor's plan for regular interaction with learners in substantive ways during the course is clearly stated.", "hint": "" },
+              { "id": "5.4", "required": false, "points": 2, "text": "The requirements for learner interaction are clearly stated.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS6", "number": 6, "title": "Course Technology",
+            "items": [
+              { "id": "6.1", "required": true, "points": 3, "text": "The tools used in the course support the learning objectives.", "hint": "" },
+              { "id": "6.2", "required": true, "points": 2, "text": "Course tools promote learner engagement and active learning.", "hint": "" },
+              { "id": "6.3", "required": false, "points": 1, "text": "A variety of technology is used in the course.", "hint": "" },
+              { "id": "6.4", "required": false, "points": 1, "text": "The course provides learners with information on protecting their data and privacy.", "hint": "On Course Policies page" }
+            ]
+          },
+          {
+            "id": "GS7", "number": 7, "title": "Learner Support",
+            "items": [
+              { "id": "7.1", "required": true, "points": 3, "text": "The course instructions articulate or link to a clear description of the technical support offered and how to obtain it.", "hint": "" },
+              { "id": "7.2", "required": true, "points": 3, "text": "Course instructions articulate or link to the institution's accessibility policies and accommodation services.", "hint": "Left-hand Navigation link" },
+              { "id": "7.3", "required": true, "points": 3, "text": "Course instructions articulate or link to the institution’s academic support services and resources that can help learners succeed in the course.", "hint": "" },
+              { "id": "7.4", "required": false, "points": 1, "text": "Course instructions articulate or link to the institution’s student services and resources that can help learners succeed.", "hint": "Left-hand Navigation link" }
+            ]
+          },
+          {
+            "id": "GS8", "number": 8, "title": "Accessibility and Compliance",
+            "items": [
+              { "id": "8.1", "required": true, "points": 3, "text": "Course navigation facilitates ease of use.", "hint": "" },
+              { "id": "8.2", "required": true, "points": 3, "text": "The course design facilitates readability.", "hint": "" },
+              { "id": "8.3", "required": true, "points": 3, "text": "Text in the course is accessible.", "hint": "" },
+              { "id": "8.4", "required": false, "points": 2, "text": "Images in the course are accessible.", "hint": "" },
+              { "id": "8.5", "required": false, "points": 2, "text": "Video and audio content in the course is accessible.", "hint": "" },
+              { "id": "8.7", "required": false, "points": 1, "text": "Vendor accessibility statements are provided for the technologies used in the course.", "hint": "On file with Academic Affairs" }
+            ]
+          },
+          {
+            "id": "GS9", "number": 9, "title": "Miscellaneous",
+            "items": [
+              { "id": "9.1", "required": true, "points": 3, "text": "The course syllabus is available per the date on the current Academic Calendar; items that should be edited by the faculty member, such as modification of the Institutional Learning Outcomes and Grading policy, have been addressed.", "hint": "" },
+              { "id": "9.2", "required": true, "points": 3, "text": "The course is open to students by 8 a.m. on the day that classes begin.", "hint": "" },
+              { "id": "9.3", "required": true, "points": 3, "text": "Course has been proofread for grammar and punctuation errors.", "hint": "" },
+              { "id": "9.4", "required": true, "points": 3, "text": "All internal and external links are up-to-date, and a clean Link Validator report is captured graphically.", "hint": "" },
+              { "id": "9.5", "required": false, "points": 2, "text": "Course is generally free from formatting errors, such as font changes mid-sentence or paragraph, spacing issues, etc. Minimal and isolated errors will not prevent this goal from being met.", "hint": "" }
+            ]
+          }
+        ]
+      },
+      "PIC": {
+        "code": "PIC",
+        "label": "Practicum / Internship / Clinical (PIC)",
+        "subtitle": "Practicum, internship & clinical rubric — 3 General Standards",
+        "standards": [
+          {
+            "id": "GS1", "number": 1, "title": "Course Overview, Introduction, and Set-Up",
+            "items": [
+              { "id": "1.1", "required": true, "points": 3, "text": "Welcome page makes it clear how the student gets started and where to find various course components.", "hint": "" },
+              { "id": "1.2", "required": true, "points": 3, "text": "Students are introduced to the purpose and structure of the course.", "hint": "" },
+              { "id": "1.3", "required": true, "points": 3, "text": "An assignment is created for the upload legal paperwork required for the student to participate in the Practicum when applicable. If there is no paperwork required for the topic, the points are awarded.", "hint": "" },
+              { "id": "1.4", "required": false, "points": 2, "text": "Minimum technology equipment requirements for the course are clearly stated.", "hint": "" },
+              { "id": "1.5", "required": false, "points": 2, "text": "Technical skills and digital information literacy skills expected of the learner are clearly stated.", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS2", "number": 2, "title": "Accessibility and Compliance",
+            "items": [
+              { "id": "2.1", "required": true, "points": 3, "text": "Course navigation facilitates ease of use; the content is divided into chronological modules.", "hint": "" },
+              { "id": "2.2", "required": true, "points": 3, "text": "The course design facilitates readability; a UDOIT report with zero errors is on file in the course.", "hint": "" },
+              { "id": "2.3", "required": true, "points": 3, "text": "Text in the course is accessible.", "hint": "" },
+              { "id": "2.4", "required": false, "points": 2, "text": "Images in the course are accessible and include alt-tags that are not the name of the file.", "hint": "" },
+              { "id": "2.5", "required": false, "points": 2, "text": "Video and audio content in the course (if there is any) is accessible. Corrected closed-captions or a video transcript is included for all audio; descriptive text is included for videos that have no audio component (beyond background sounds and/or music).", "hint": "" }
+            ]
+          },
+          {
+            "id": "GS3", "number": 3, "title": "Miscellaneous / Engagement",
+            "items": [
+              { "id": "3.1", "required": true, "points": 3, "text": "The course instructions articulate or link to a clear description of the technical support offered and how to obtain it.", "hint": "" },
+              { "id": "3.2", "required": true, "points": 3, "text": "All internal and external links are up-to-date, and a clean Link Validator report is captured graphically.", "hint": "" },
+              { "id": "3.3", "required": true, "points": 3, "text": "The course syllabus is available per the date on the current Academic Calendar.", "hint": "" },
+              { "id": "3.4", "required": true, "points": 3, "text": "The course open to students by 8 a.m. on the day that classes begin.", "hint": "" },
+              { "id": "3.5", "required": true, "points": 3, "text": "Course has been proofread for grammar and punctuation errors.", "hint": "" },
+              { "id": "3.6", "required": false, "points": 2, "text": "Course is generally free from formatting errors, such as font changes mid-sentence or paragraph, spacing issues, etc. Minimal and isolated errors will not prevent this goal from being met.", "hint": "" },
+              { "id": "3.7", "required": false, "points": 2, "text": "The student is given a chance to give feedback to the faculty at the end of the course.", "hint": "" }
+            ]
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "cf_qm7_faculty_checklist_v2";
+
+    function createEmptyModalityState() {
+      return {
+        meta: { faculty: "", course: "", reviewer: "", date: "", term: "", year: "" },
+        statuses: {},
+        notes: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          ["ON", "HY", "PIC"].forEach((code) => {
+            if (!parsed.modalities || !parsed.modalities[code]) {
+              parsed.modalities = parsed.modalities || {};
+              parsed.modalities[code] = createEmptyModalityState();
+            }
+          });
+          if (!RUBRIC_DATA[parsed.activeModality]) parsed.activeModality = "ON";
+          return parsed;
+        }
+      } catch (e) {
+        console.warn("Could not read localStorage:", e);
+      }
+      return {
+        activeModality: "ON",
+        modalities: {
+          ON: createEmptyModalityState(),
+          HY: createEmptyModalityState(),
+          PIC: createEmptyModalityState()
+        }
+      };
+    }
+
+    let appState = loadState();
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Could not save to localStorage:", e);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function announce(message) {
+      const el = document.getElementById("live-announcer");
+      el.textContent = "";
+      requestAnimationFrame(() => { el.textContent = message; });
+    }
+
+    function getActiveModalityData() {
+      return RUBRIC_DATA[appState.activeModality];
+    }
+
+    function getActiveModalityState() {
+      return appState.modalities[appState.activeModality];
+    }
+
+    function updateSummary() {
+      const rubric = getActiveModalityData();
+      const state = getActiveModalityState();
+
+      let reqTotalPts = 0, reqEarnedPts = 0, reqTotalCnt = 0, reqMetCnt = 0;
+      let optTotalPts = 0, optEarnedPts = 0, optTotalCnt = 0, optMetCnt = 0;
+      let inProgressCnt = 0;
+
+      rubric.standards.forEach((group) => {
+        group.items.forEach((item) => {
+          const pts = Number(item.points) || 0;
+          const status = state.statuses[item.id] || "unmet";
+          if (status === "progress") inProgressCnt += 1;
+
+          if (item.required) {
+            reqTotalCnt += 1;
+            reqTotalPts += pts;
+            if (status === "met") {
+              reqMetCnt += 1;
+              reqEarnedPts += pts;
+            }
+          } else {
+            optTotalCnt += 1;
+            optTotalPts += pts;
+            if (status === "met") {
+              optMetCnt += 1;
+              optEarnedPts += pts;
+            }
+          }
+        });
+      });
+
+      const totalItems = reqTotalCnt + optTotalCnt;
+      const metItems = reqMetCnt + optMetCnt;
+      const totalPts = reqTotalPts + optTotalPts;
+      const earnedPts = reqEarnedPts + optEarnedPts;
+
+      const reqRatio = reqTotalPts > 0 ? reqEarnedPts / reqTotalPts : 1;
+      const optRatio = optTotalPts > 0 ? optEarnedPts / optTotalPts : 1;
+      const overallPct = totalItems > 0 ? Math.round((metItems / totalItems) * 100) : 0;
+
+      const reqPctDisplay = (reqRatio * 100).toFixed(1).replace(/\.0$/, "");
+      const optPctDisplay = (optRatio * 100).toFixed(1).replace(/\.0$/, "");
+
+      document.getElementById("stat-req-pct").textContent = `${reqPctDisplay}%`;
+      document.getElementById("stat-req-pts").textContent = `${reqEarnedPts} / ${reqTotalPts} pts (${reqMetCnt} / ${reqTotalCnt} items)`;
+
+      document.getElementById("stat-opt-pct").textContent = `${optPctDisplay}%`;
+      document.getElementById("stat-opt-pts").textContent = `${optEarnedPts} / ${optTotalPts} pts (${optMetCnt} / ${optTotalCnt} items)`;
+
+      document.getElementById("stat-total-pts").textContent = `${earnedPts} / ${totalPts}`;
+      document.getElementById("stat-total-items").textContent = `${metItems} / ${totalItems} standards met`;
+
+      document.getElementById("stat-overall-pct").textContent = `${overallPct}%`;
+      document.getElementById("stat-in-progress").textContent = `${inProgressCnt} in progress`;
+
+      const bar = document.getElementById("progress-bar");
+      bar.setAttribute("aria-valuenow", String(overallPct));
+      document.getElementById("progress-fill").style.width = `${overallPct}%`;
+
+      const achieved = reqRatio === 1 && optRatio >= 0.85;
+      const banner = document.getElementById("disposition-banner");
+      banner.classList.toggle("achieved", achieved);
+      document.getElementById("disposition-text").textContent = achieved
+        ? "Achieved"
+        : "Needs some improvement; see related General Standard notes.";
+    }
+
+    function syncMetaInputs() {
+      const meta = getActiveModalityState().meta;
+      document.getElementById("active-modality-label").textContent = getActiveModalityData().label;
+      document.getElementById("meta-faculty").value = meta.faculty || "";
+      document.getElementById("meta-course").value = meta.course || "";
+      document.getElementById("meta-reviewer").value = meta.reviewer || "";
+      document.getElementById("meta-date").value = meta.date || "";
+      document.getElementById("meta-term").value = meta.term || "";
+      document.getElementById("meta-year").value = meta.year || "";
+    }
+
+    function itemMatchesFilter(item, status, note) {
+      if (currentFilter === "required" && !item.required) return false;
+      if (currentFilter === "optional" && item.required) return false;
+      if (currentFilter === "remaining" && status === "met") return false;
+      if (currentFilter === "progress" && status !== "progress") return false;
+      if (currentFilter === "met" && status !== "met") return false;
+
+      if (searchQuery.trim() !== "") {
+        const q = searchQuery.trim().toLowerCase();
+        const hay = `${item.id} ${item.text} ${item.hint || ""} ${note || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderChecklist() {
+      const rubric = getActiveModalityData();
+      const state = getActiveModalityState();
+      const container = document.getElementById("checklist-container");
+
+      const openMap = {};
+      container.querySelectorAll("details.gs-group").forEach((d) => {
+        openMap[d.dataset.gsId] = d.open;
+      });
+
+      let html = "";
+      let visibleCount = 0;
+
+      rubric.standards.forEach((group) => {
+        const filteredItems = group.items.filter((item) => {
+          const status = state.statuses[item.id] || "unmet";
+          const note = state.notes[item.id] || "";
+          return itemMatchesFilter(item, status, note);
+        });
+
+        if (filteredItems.length === 0) return;
+
+        const groupMet = group.items.filter((i) => state.statuses[i.id] === "met").length;
+        const groupPtsAvail = group.items.reduce((s, i) => s + (Number(i.points) || 0), 0);
+        const groupPtsEarned = group.items.reduce((s, i) => s + (state.statuses[i.id] === "met" ? (Number(i.points) || 0) : 0), 0);
+        visibleCount += filteredItems.length;
+
+        const itemsHtml = filteredItems.map((item) => {
+          const status = state.statuses[item.id] || "unmet";
+          const note = state.notes[item.id] || "";
+          const noteId = `note-${appState.activeModality}-${item.id.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+
+          return `
+            <article class="std-item" data-item-id="${escapeHtml(item.id)}">
+              <div class="std-top">
+                <div class="std-main">
+                  <div class="std-badges">
+                    <span class="badge badge-id">Standard ${escapeHtml(item.id)}</span>
+                    <span class="badge badge-points">${escapeHtml(item.points)} pt${item.points === 1 ? "" : "s"}</span>
+                    <span class="badge ${item.required ? "badge-req" : "badge-opt"}">${item.required ? "Required (R)" : "Optional (O)"}</span>
+                  </div>
+                  <p class="std-text">${escapeHtml(item.text)}</p>
+                  ${item.hint ? `<p class="std-hint"><strong>CF Template Note:</strong> ${escapeHtml(item.hint)}</p>` : ""}
+                </div>
+                <div class="status-controls" role="group" aria-label="Status for Standard ${escapeHtml(item.id)}">
+                  <button type="button" class="status-btn" data-item-id="${escapeHtml(item.id)}" data-status="met" aria-pressed="${status === "met"}">✓ Met</button>
+                  <button type="button" class="status-btn" data-item-id="${escapeHtml(item.id)}" data-status="progress" aria-pressed="${status === "progress"}">◔ In Progress</button>
+                  <button type="button" class="status-btn" data-item-id="${escapeHtml(item.id)}" data-status="unmet" aria-pressed="${status === "unmet"}">○ Not Met</button>
+                </div>
+              </div>
+              <div class="note-box">
+                <label for="${noteId}">Notes / Evidence (Standard ${escapeHtml(item.id)})</label>
+                <textarea id="${noteId}" data-note-id="${escapeHtml(item.id)}" placeholder="Document evidence in Canvas or needed revisions...">${escapeHtml(note)}</textarea>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        const isOpen = openMap.hasOwnProperty(group.id) ? openMap[group.id] : true;
+
+        html += `
+          <details class="gs-group" data-gs-id="${escapeHtml(group.id)}" ${isOpen ? "open" : ""}>
+            <summary>
+              <span class="gs-title-wrap">
+                <span class="chevron" aria-hidden="true">▶</span>
+                <span>General Standard ${escapeHtml(group.number)}: ${escapeHtml(group.title)}</span>
+              </span>
+              <span class="gs-pills">
+                <span class="gs-progress-pill">${groupMet} / ${group.items.length} met</span>
+                <span class="gs-progress-pill">${groupPtsEarned} / ${groupPtsAvail} pts</span>
+              </span>
+            </summary>
+            <div class="gs-items">${itemsHtml}</div>
+          </details>
+        `;
+      });
+
+      if (visibleCount === 0) {
+        html = `<div class="card empty-state">No standards match your current filter or search term.</div>`;
+      }
+
+      container.innerHTML = html;
+      updateSummary();
+    }
+
+    function switchModality(modalityCode) {
+      if (!RUBRIC_DATA[modalityCode]) return;
+      appState.activeModality = modalityCode;
+      saveState();
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isSelected = btn.dataset.modality === modalityCode;
+        btn.setAttribute("aria-selected", String(isSelected));
+        btn.tabIndex = isSelected ? 0 : -1;
+      });
+
+      document.getElementById("checklist-panel").setAttribute("aria-labelledby", `tab-${modalityCode}`);
+      syncMetaInputs();
+      document.getElementById("checklist-container").innerHTML = "";
+      renderChecklist();
+      announce(`Switched to ${RUBRIC_DATA[modalityCode].label} checklist.`);
+    }
+
+    const tabs = Array.from(document.querySelectorAll(".tab-btn"));
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => switchModality(tab.dataset.modality));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const dir = e.key === "ArrowRight" ? 1 : -1;
+          const next = tabs[(index + dir + tabs.length) % tabs.length];
+          next.focus();
+          switchModality(next.dataset.modality);
+        }
+      });
+    });
+
+    [
+      ["meta-faculty", "faculty"],
+      ["meta-course", "course"],
+      ["meta-reviewer", "reviewer"],
+      ["meta-date", "date"],
+      ["meta-term", "term"],
+      ["meta-year", "year"]
+    ].forEach(([domId, key]) => {
+      const el = document.getElementById(domId);
+      const evt = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evt, (e) => {
+        getActiveModalityState().meta[key] = e.target.value;
+        saveState();
+      });
+    });
+
+    document.getElementById("checklist-container").addEventListener("click", (e) => {
+      const btn = e.target.closest(".status-btn");
+      if (!btn) return;
+      const itemId = btn.dataset.itemId;
+      const status = btn.dataset.status;
+      getActiveModalityState().statuses[itemId] = status;
+      saveState();
+      renderChecklist();
+      announce(`Standard ${itemId} set to ${status}.`);
+    });
+
+    document.getElementById("checklist-container").addEventListener("input", (e) => {
+      if (e.target.matches("textarea[data-note-id]")) {
+        const itemId = e.target.dataset.noteId;
+        getActiveModalityState().notes[itemId] = e.target.value;
+        saveState();
+      }
+    });
+
+    document.querySelectorAll(".btn-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".btn-filter").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderChecklist();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderChecklist();
+    });
+
+    document.getElementById("btn-expand-all").addEventListener("click", () => {
+      document.querySelectorAll("details.gs-group").forEach((d) => (d.open = true));
+    });
+    document.getElementById("btn-collapse-all").addEventListener("click", () => {
+      document.querySelectorAll("details.gs-group").forEach((d) => (d.open = false));
+    });
+
+    window.addEventListener("beforeprint", () => {
+      document.querySelectorAll("details.gs-group").forEach((d) => (d.open = true));
+    });
+    document.getElementById("btn-print").addEventListener("click", () => {
+      document.querySelectorAll("details.gs-group").forEach((d) => (d.open = true));
+      window.print();
+    });
+
+    function buildFilename(ext) {
+      const rubric = getActiveModalityData();
+      const meta = getActiveModalityState().meta;
+      const clean = (s, fallback) => (s || fallback).trim().replace(/[^a-zA-Z0-9_-]+/g, "") || fallback;
+      return `QM_7th-Edition_${clean(meta.course, "CourseNumber")}-${rubric.code}_${clean(meta.faculty, "Faculty")}_${clean(meta.reviewer, "ID")}.${ext}`;
+    }
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const rubric = getActiveModalityData();
+      const state = getActiveModalityState();
+      const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+
+      const rows = [[
+        "Modality", "Faculty Observed", "Course Observed", "Reviewed By", "Date of Review", "Term", "Year",
+        "General Standard", "Req/Opt", "Pts Avail", "Pts Earned", "Specific Review Standard", "Description", "Status", "Notes"
+      ]];
+
+      rubric.standards.forEach((group) => {
+        group.items.forEach((item) => {
+          const status = state.statuses[item.id] || "unmet";
+          const ptsEarned = status === "met" ? item.points : 0;
+          const note = state.notes[item.id] || "";
+          rows.push([
+            rubric.code,
+            state.meta.faculty,
+            state.meta.course,
+            state.meta.reviewer,
+            state.meta.date,
+            state.meta.term,
+            state.meta.year,
+            `General Standard ${group.number}: ${group.title}`,
+            item.required ? "R" : "O",
+            item.points,
+            ptsEarned,
+            item.id,
+            item.text,
+            status,
+            note
+          ]);
+        });
+      });
+
+      const csvContent = rows.map((r) => r.map(csvEscape).join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = buildFilename("csv");
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-save-json").addEventListener("click", () => {
+      const payload = {
+        version: 2,
+        modality: appState.activeModality,
+        savedAt: new Date().toISOString(),
+        data: getActiveModalityState()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = buildFilename("json");
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const jsonInput = document.getElementById("json-file-input");
+    document.getElementById("btn-load-json").addEventListener("click", () => jsonInput.click());
+    jsonInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const targetMod = parsed.modality && RUBRIC_DATA[parsed.modality] ? parsed.modality : appState.activeModality;
+          if (!parsed.data || typeof parsed.data !== "object") throw new Error("Invalid backup structure.");
+          appState.modalities[targetMod] = {
+            meta: Object.assign(createEmptyModalityState().meta, parsed.data.meta || {}),
+            statuses: parsed.data.statuses || {},
+            notes: parsed.data.notes || {}
+          };
+          saveState();
+          switchModality(targetMod);
+          announce(`Loaded backup into ${RUBRIC_DATA[targetMod].label}.`);
+        } catch (err) {
+          alert("Could not load backup file. Please select a valid JSON backup exported from this checklist.");
+        }
+        jsonInput.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      const label = getActiveModalityData().label;
+      if (confirm(`Clear all statuses, notes, and course review details for ${label}?`)) {
+        appState.modalities[appState.activeModality] = createEmptyModalityState();
+        saveState();
+        syncMetaInputs();
+        renderChecklist();
+        announce(`${label} checklist reset.`);
+      }
+    });
+
+    switchModality(appState.activeModality);
+  </script>
+</body>
+</html>
